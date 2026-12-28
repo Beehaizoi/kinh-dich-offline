@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1b18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kinh Dịch" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Kinh Dịch Offline</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Kinh Dịch Offline</h1>
+    <span id="offline-badge" class="badge">Offline Ready</span>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: GIEO QUẺ TRỰC TIẾP -->
+    <section id="view-cast" class="view active">
+      <div class="card">
+        <label class="field-label" for="cast-question">Ý niệm / Câu hỏi (tùy chọn)</label>
+        <input id="cast-question" class="text-input" type="text" placeholder="Ví dụ: Hướng đi công việc trong 3 tháng tới..." />
+      </div>
+
+      <div class="card center">
+        <div id="cast-coins" class="coins-row">
+          <div class="coin">?</div>
+          <div class="coin">?</div>
+          <div class="coin">?</div>
+        </div>
+        <p id="cast-status" class="muted">Tĩnh tâm và bấm Gieo từng hào (từ Hào 1 lên Hào 6)</p>
+
+        <div id="cast-preview" class="hex-box"></div>
+
+        <div class="btn-row">
+          <button id="btn-cast-one" class="btn primary">Gieo Hào 1</button>
+          <button id="btn-cast-all" class="btn secondary">Gieo nhanh 6 hào</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-cast-reset" class="btn ghost">Làm mới</button>
+          <button id="btn-cast-analyze" class="btn accent" disabled>Luận giải quẻ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NHẬP TAY MAI RÙA & ĐỒNG XU -->
+    <section id="view-manual" class="view">
+      <div class="card">
+        <label class="field-label" for="manual-question">Câu hỏi đã khấn khi gieo mai rùa</label>
+        <input id="manual-question" class="text-input" type="text" placeholder="Nhập việc bạn vừa gieo bằng mai rùa..." />
+      </div>
+
+      <div class="card">
+        <div class="segment">
+          <button id="manual-mode-coin" class="seg-btn active">Nhập theo 3 Đồng xu</button>
+          <button id="manual-mode-line" class="seg-btn">Nhập theo Loại hào (6-7-8-9)</button>
+        </div>
+
+        <p id="manual-status" class="muted center">Đang chờ nhập: <strong>Hào 1 (dưới cùng)</strong></p>
+
+        <div id="manual-buttons" class="input-grid"></div>
+        <div id="manual-preview" class="hex-box"></div>
+
+        <div class="btn-row">
+          <button id="btn-manual-undo" class="btn ghost">Xóa hào vừa nhập</button>
+          <button id="btn-manual-reset" class="btn ghost">Nhập lại</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-manual-analyze" class="btn accent full" disabled>Tra cứu &amp; Luận giải</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRA CỨU & NHẬT KÝ -->
+    <section id="view-journal" class="view">
+      <div class="card">
+        <h2 class="section-title">Tra nhanh theo Thượng – Hạ quái</h2>
+        <div class="lookup-row">
+          <div>
+            <label class="field-label" for="lookup-upper">Thượng quái (trên)</label>
+            <select id="lookup-upper" class="select-input"></select>
+          </div>
+          <div>
+            <label class="field-label" for="lookup-lower">Hạ quái (dưới)</label>
+            <select id="lookup-lower" class="select-input"></select>
+          </div>
+        </div>
+        <button id="btn-lookup-go" class="btn primary full">Xem quẻ này</button>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Nhật ký nghiệm lý</h2>
+        <div id="journal-list" class="journal-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CÀI ĐẶT -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <h2 class="section-title">Quy ước mặt đồng xu (Mai rùa)</h2>
+        <p class="muted small">Chọn đúng quy ước bạn quen dùng khi gieo đồng xu thật. Các nút ở tab Mai rùa sẽ tự động hiển thị kết quả tương ứng.</p>
+        <select id="coin-convention" class="select-input">
+          <option value="heads_yang">Mặt Ngửa = Dương (3) · Mặt Sấp = Âm (2)</option>
+          <option value="heads_yin">Mặt Ngửa = Âm (2) · Mặt Sấp = Dương (3)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Trạng thái Cơ sở dữ liệu</h2>
+        <p id="db-stats" class="muted">Đang tải dữ liệu...</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Sao lưu &amp; Khôi phục Nhật ký</h2>
+        <p class="muted small">Dữ liệu nhật ký lưu riêng tư ngay trên máy. Hãy xuất file JSON định kỳ để tránh mất dữ liệu khi đổi điện thoại.</p>
+        <div class="btn-row">
+          <button id="btn-export-journal" class="btn secondary">Xuất file sao lưu (.json)</button>
+          <button id="btn-import-journal" class="btn ghost">Khôi phục từ file</button>
+          <input id="input-import-journal" type="file" accept=".json" hidden />
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH KẾT QUẢ LUẬN GIẢI -->
+    <section id="view-result" class="view">
+      <div class="result-bar">
+        <button id="btn-result-back" class="btn ghost">← Quay lại</button>
+        <button id="btn-result-save" class="btn primary">Lưu vào Nhật ký</button>
+      </div>
+      <div id="result-content"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="view-cast">🪙<span>Gieo quẻ</span></button>
+    <button class="nav-btn" data-tab="view-manual">🐢<span>Mai rùa</span></button>
+    <button class="nav-btn" data-tab="view-journal">📖<span>Tra cứu</span></button>
+    <button class="nav-btn" data-tab="view-settings">⚙️<span>Cài đặt</span></button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>

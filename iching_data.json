@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "bit_order": "bottom_to_top (Hao 1 -> Hao 6)",
+  "trigrams": {
+    "111": {
+      "code": "111",
+      "name": "Càn",
+      "symbol": "☰",
+      "nature": "Trời",
+      "element": "Kim",
+      "attribute": "Kiện (mạnh mẽ, sáng tạo)"
+    },
+    "110": {
+      "code": "110",
+      "name": "Đoài",
+      "symbol": "☱",
+      "nature": "Đầm",
+      "element": "Kim",
+      "attribute": "Duyệt (vui vẻ, hòa hợp)"
+    },
+    "101": {
+      "code": "101",
+      "name": "Ly",
+      "symbol": "☲",
+      "nature": "Lửa",
+      "element": "Hỏa",
+      "attribute": "Lệ (sáng suốt, bám tựa)"
+    },
+    "100": {
+      "code": "100",
+      "name": "Chấn",
+      "symbol": "☳",
+      "nature": "Sấm",
+      "element": "Mộc",
+      "attribute": "Động (khởi phát, chấn động)"
+    },
+    "011": {
+      "code": "011",
+      "name": "Tốn",
+      "symbol": "☴",
+      "nature": "Gió",
+      "element": "Mộc",
+      "attribute": "Nhập (thấm nhuần, thuận theo)"
+    },
+    "010": {
+      "code": "010",
+      "name": "Khảm",
+      "symbol": "☵",
+      "nature": "Nước",
+      "element": "Thủy",
+      "attribute": "Hãm (hiểm trở, sâu sắc)"
+    },
+    "001": {
+      "code": "001",
+      "name": "Cấn",
+      "symbol": "☶",
+      "nature": "Núi",
+      "element": "Thổ",
+      "attribute": "Chỉ (dừng lại, vững chãi)"
+    },
+    "000": {
+      "code": "000",
+      "name": "Khôn",
+      "symbol": "☷",
+      "nature": "Đất",
+      "element": "Thổ",
+      "attribute": "Thuận (nhu thuận, nuôi dưỡng)"
+    }
+  },
+  "hexagrams": {
+    "111111": {
+      "code": "111111",
+      "number": 1,
+      "name": "Càn",
+      "full_name": "Thuần Càn",
+      "upper_code": "111",
+      "lower_code": "111",
+      "thoan_tu": "Nguyên, Hanh, Lợi, Trinh. (Rất tốt lành, hanh thông, thích đáng, nên giữ chính đạo bền vững.)",
+      "dai_tuong": "Trời vận hành mạnh mẽ không ngừng; người quân tử noi theo đó mà tự cường không nghỉ.",
+      "overview": "Tượng của sức sáng tạo thuần túy, năng lượng dồi dào và thời cơ đang lên mạnh. Tuy nhiên, càng ở thế mạnh càng phải giữ sự bền bỉ và biết điểm dừng để tránh cực thịnh sinh suy.",
+      "career": "Thuận lợi cho việc khởi xướng dự án mới, dẫn dắt tập thể và đảm nhận trọng trách.",
+      "wealth": "Có tiềm năng tăng trưởng tốt nếu dựa trên năng lực thực chất, tránh đầu cơ nóng vội.",
+      "relationship": "Chủ động, rõ ràng nhưng cần tiết chế cái tôi để tránh áp đặt đối phương.",
+      "health": "Thể lực sung mãn; lưu ý tránh làm việc quá sức dẫn đến căng thẳng, mất ngủ.",
+      "advice": "Tự cường không ngừng, hành động dứt khoát nhưng luôn giữ vững nguyên tắc chính trực.",
+      "lines": {
+        "1": {
+          "position": 1,
+          "label": "Sơ Cửu",
+          "original_text": "Tiềm long vật dụng.",
+          "tieu_tuong": "Rồng còn ẩn dưới vực vì khí dương đang ở ngôi dưới.",
+          "meaning": "Thời cơ chưa chín muồi. Hãy ẩn nhẫn rèn luyện năng lực, chớ vội ra tay phô trương."
+        },
+        "2": {
+          "position": 2,
+          "label": "Cửu Nhị",
+          "original_text": "Hiện long tại điền, lợi kiến đại nhân.",
+          "tieu_tuong": "Rồng xuất hiện ngoài đồng, đức sáng lan tỏa rộng rãi.",
+          "meaning": "Tài năng bắt đầu lộ rõ. Rất có lợi khi tìm gặp người có kinh nghiệm, quý nhân hoặc lãnh đạo để mở rộng cơ hội."
+        },
+        "3": {
+          "position": 3,
+          "label": "Cửu Tam",
+          "original_text": "Quân tử chung nhật kiền kiền, tịch dịch nhược, lệ vô cữu.",
+          "tieu_tuong": "Suốt ngày nỗ lực không ngừng, tối đến vẫn thận trọng tự xét mình.",
+          "meaning": "Đang ở vị thế chuyển giao dễ gặp áp lực. Nhờ làm việc cần mẫn và biết tự cảnh giác nên dù có nguy cơ vẫn không mắc lỗi."
+        },
+        "4": {
+          "position": 4,
+          "label": "Cửu Tứ",
+          "original_text": "Hoặc dược tại uyên, vô cữu.",
+          "tieu_tuong": "Lúc nhảy lên, lúc ở lại dưới vực để xét thời thế.",
+          "meaning": "Đứng trước ngưỡng bước ngoặt quan trọng. Bạn có quyền tự cân nhắc tiến hay lùi miễn sao phù hợp thực lực thì không có lỗi."
+        },
+        "5": {
+          "position": 5,
+          "label": "Cửu Ngũ",
+          "original_text": "Phi long tại thiên, lợi kiến đại nhân.",
+          "tieu_tuong": "Rồng bay trên trời, đúng vị thế bậc đại nhân làm nên sự nghiệp lớn.",
+          "meaning": "Giai đoạn đỉnh cao, thời thế và năng lực hội tụ. Thuận lợi triển khai việc lớn và kết nối với những người cùng tầm vóc."
+        },
+        "6": {
+          "position": 6,
+          "label": "Thượng Cửu",
+          "original_text": "Kháng long hữu hối.",
+          "tieu_tuong": "Rồng bay quá cao ắt có điều hối tiếc vì đầy quá không thể lâu bền.",
+          "meaning": "Cảnh báo sự cực thịnh, kiêu ngạo hoặc cố tiến quá giới hạn. Biết lui đúng lúc và chia sẻ quyền lợi sẽ hóa giải rủi ro."
+        },
+        "7": {
+          "position": 7,
+          "label": "Dụng Cửu",
+          "original_text": "Kiến quần long vô thủ, cát.",
+          "tieu_tuong": "Dùng sức mạnh nhưng không tự cho mình đứng đầu thì tốt lành.",
+          "meaning": "Sáu hào đều dương động: biết dùng sức mạnh một cách linh hoạt, khiêm nhường và không cố chấp vị thế độc tôn sẽ đại cát."
+        }
+      }
+    },
+    "000000": {
+      "code": "000000",
+      "number": 2,
+      "name": "Khôn",
+      "full_name": "Thuần Khôn",
+      "upper_code": "000",
+      "lower_code": "000",
+      "thoan_tu": "Nguyên, Hanh, Lợi tẫn mã chi trinh. Tiên mê hậu đắc chủ. (Hanh thông lớn, tốt khi giữ đức bền bỉ nhu thuận như ngựa cái; đi trước thì lạc lối, theo sau thì gặp chủ.)",
+      "dai_tuong": "Thế đất dày rộng nâng đỡ muôn vật; người quân tử lấy đức dày để bao dung và gánh vác.",
+      "overview": "Tượng của sự tiếp nhận, nuôi dưỡng và kiên nhẫn. Thời điểm này không thích hợp để tranh tiên hay cưỡng ép, mà nên lắng nghe, hỗ trợ và tích lũy nội lực.",
+      "career": "Phù hợp vai trò phối hợp, cố vấn hoặc triển khai theo kế hoạch đã định sẵn; tránh tự ý đổi hướng đột ngột.",
+      "wealth": "Giữ ổn định, ưu tiên tích lũy an toàn và hợp tác bền vững thay vì mạo hiểm đơn độc.",
+      "relationship": "Hòa thuận, ấm áp khi biết nhường nhịn và thấu hiểu lẫn nhau.",
+      "health": "Ổn định nhưng cần chú ý hệ tiêu hóa và nghỉ ngơi điều độ, tránh lo âu kéo dài.",
+      "advice": "Lấy nhu thắng cương, kiên nhẫn đi sau để quan sát rõ cục diện rồi mới hành động.",
+      "lines": {
+        "1": {
+          "position": 1,
+          "label": "Sơ Lục",
+          "original_text": "Lý sương, kiên băng chí.",
+          "tieu_tuong": "Đạp lên sương mỏng thì biết băng dày sắp đến.",
+          "meaning": "Dấu hiệu nhỏ ban đầu báo trước xu hướng lớn. Cần tinh ý nhận diện và phòng ngừa từ sớm."
+        },
+        "2": {
+          "position": 2,
+          "label": "Lục Nhị",
+          "original_text": "Trực, phương, đại, bất tập vô bất lợi.",
+          "tieu_tuong": "Ngay thẳng, vuông vắn, rộng lớn; thuận theo tự nhiên không gì không lợi.",
+          "meaning": "Hào đẹp nhất của quẻ Khôn. Cứ giữ sự chính trực, rõ ràng và làm đúng bổn phận thì tự khắc hanh thông."
+        },
+        "3": {
+          "position": 3,
+          "label": "Lục Tam",
+          "original_text": "Hàm chương khả trinh, hoặc tòng vương sự, vô thành hữu chung.",
+          "tieu_tuong": "Giữ vẻ đẹp ẩn bên trong, làm việc công không tranh công đầu nhưng có kết quả tốt đẹp.",
+          "meaning": "Nên khiêm tốn giấu tài, hoàn thành trọn vẹn phần việc được giao mà không cần tranh công."
+        },
+        "4": {
+          "position": 4,
+          "label": "Lục Tứ",
+          "original_text": "Quát nang, vô cữu vô dự.",
+          "tieu_tuong": "Buộc chặt miệng túi lại, không mắc lỗi mà cũng không cầu khen ngợi.",
+          "meaning": "Thời điểm nhạy cảm; hãy kín tiếng, thận trọng lời ăn tiếng nói để giữ an toàn."
+        },
+        "5": {
+          "position": 5,
+          "label": "Lục Ngũ",
+          "original_text": "Hoàng thường, nguyên cát.",
+          "tieu_tuong": "Mặc xiêm màu vàng (sắc trung dung), rất tốt lành.",
+          "meaning": "Giữ đức khiêm cung, tiết chế và xử sự hài hòa ngay cả khi đang nắm vị trí quan trọng thì đạt phúc lớn."
+        },
+        "6": {
+          "position": 6,
+          "label": "Thượng Lục",
+          "original_text": "Long chiến vu dã, kỳ huyết huyền hoàng.",
+          "tieu_tuong": "Rồng đánh nhau nơi đồng nội, máu đổ đen vàng.",
+          "meaning": "Âm khí quá cực sinh xung đột ngầm gay gắt, cả hai phía đều tổn thương. Cần chủ động hạ nhiệt."
+        },
+        "7": {
+          "position": 7,
+          "label": "Dụng Lục",
+          "original_text": "Lợi vĩnh trinh.",
+          "tieu_tuong": "Lợi ở sự giữ vững chính đạo lâu dài.",
+          "meaning": "Sáu hào đều âm động: kiên định với sự nhu thuận đúng đắn và bền bỉ đến cùng sẽ chuyển hóa tốt đẹp."
+        }
+      }
+    },
+    "100010": {
+      "code": "100010",
+      "number": 3,
+      "name": "Truân",
+      "full_name": "Thủy Lôi Truân",
+      "upper_code": "010",
+      "lower_code": "100",
+      "thoan_tu": "Nguyên, Hanh, Lợi, Trinh. Vật dụng hữu du vãng, lợi kiến hầu. (Rất hanh thông nếu giữ vững chính đạo. Chưa nên vội tiến xa; nên gây dựng nền tảng và tìm người trợ giúp.)",
+      "dai_tuong": "Mây và sấm tạo nên tượng Truân; người quân tử noi theo đó mà sắp đặt, gỡ rối công việc.",
+      "overview": "Tượng mầm cây mới nhú gặp đất cứng — vạn sự khởi đầu nan. Khó khăn hiện tại không phải là bế tắc mà là giai đoạn thử thách tất yếu trước khi hình thành trật tự mới.",
+      "career": "Giai đoạn đầu còn nhiều rối ren, thủ tục hoặc trở ngại khách quan; cần sắp xếp lại quy trình và tìm đồng đội hỗ trợ.",
+      "wealth": "Chưa phải lúc thu lời nhanh; nên tập trung xây nền móng và kiểm soát dòng tiền chặt chẽ.",
+      "relationship": "Cần thời gian tìm hiểu và kiên nhẫn tháo gỡ hiểu lầm, không nên đốt cháy giai đoạn.",
+      "health": "Dễ mệt mỏi do áp lực khởi đầu; cần giữ nhịp sinh hoạt ổn định.",
+      "advice": "Không vội mở rộng hay đi xa; tập trung gỡ từng nút thắt nhỏ và tìm sự cộng tác đáng tin cậy.",
+      "lines": {
+        "1": {
+          "position": 1,
+          "label": "Sơ Cửu",
+          "original_text": "Bàn hoàn, lợi cư trinh, lợi kiến hầu.",
+          "tieu_tuong": "Còn dùng dằng chưa thể tiến ngay, nên giữ chính đạo và lập nền tảng vững chắc.",
+          "meaning": "Khởi đầu còn gặp lực cản. Đừng vội xông lên; hãy củng cố nội lực, tranh thủ sự ủng hộ của mọi người xung quanh."
+        },
+        "2": {
+          "position": 2,
+          "label": "Lục Nhị",
+          "original_text": "Truân như chiên như, thừa mã ban như... nữ tử trinh bất tự, thập niên nãi tự.",
+          "tieu_tuong": "Gặp trở ngại dùng dằng, giữ tiết tháo không vội nhận lời sai chỗ, đợi thời mới thành.",
+          "meaning": "Có sự chậm trễ hoặc lời đề nghị chưa phù hợp. Kiên trì giữ nguyên tắc của mình, sau một thời gian mọi việc sẽ quay về đúng quỹ đạo."
+        },
+        "3": {
+          "position": 3,
+          "label": "Lục Tam",
+          "original_text": "Tức lộc vô ngu, duy nhập vu lâm trung, quân tử cơ, bất như xả, vãng lận.",
+          "tieu_tuong": "Săn hươu không có người dẫn đường chỉ lạc vào rừng sâu; người sáng suốt thấy dấu hiệu thì nên dừng.",
+          "meaning": "Thiếu thông tin và thiếu người dẫn dắt. Cố tiến tới lúc này dễ sa lầy và hối tiếc; nên tạm dừng để xem xét lại."
+        },
+        "4": {
+          "position": 4,
+          "label": "Lục Tứ",
+          "original_text": "Thừa mã ban như, cầu hôn cấu, vãng cát, vô bất lợi.",
+          "tieu_tuong": "Đang dừng lại chờ thời, chủ động cầu sự hợp tác chính đáng thì đi tới tốt lành.",
+          "meaning": "Hãy chủ động mở lời tìm kiếm đối tác, người hướng dẫn hoặc cộng sự phù hợp; sự kết hợp lúc này rất thuận lợi."
+        },
+        "5": {
+          "position": 5,
+          "label": "Cửu Ngũ",
+          "original_text": "Truân kỳ cao, tiểu trinh cát, đại trinh hung.",
+          "tieu_tuong": "Ân trạch bị nghẽn; làm việc nhỏ kiên trì thì tốt, nóng vội làm lớn ngay thì bất lợi.",
+          "meaning": "Nguồn lực hoặc tầm ảnh hưởng chưa đủ rộng. Nên giải quyết từng mục tiêu nhỏ, từng bước vững chắc thay vì ôm đồm đại sự ngay lập tức."
+        },
+        "6": {
+          "position": 6,
+          "label": "Thượng Lục",
+          "original_text": "Thừa mã ban như, khấp huyết liên như.",
+          "tieu_tuong": "Xe ngựa ngừng lại không biết đi đâu, buồn lo khôn xiết.",
+          "meaning": "Đang ở cuối giai đoạn khó khăn nên dễ nản chí. Không nên bi quan bỏ cuộc — đây là dấu hiệu cần thay đổi cách tiếp cận để thoát khỏi bế tắc."
+        }
+      }
+    }
+  }
+}
