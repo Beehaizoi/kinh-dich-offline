@@ -1,4 +1,4 @@
-const CACHE_NAME = "kinh-dich-offline-v3";
+const CACHE_NAME = "kinh-dich-offline-v4";
 const ASSETS = [
   "./",
   "./index.html",
