@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   registerServiceWorker();
   await loadDatabase();
   bindEvents();
+  renderLiveLunarBar();
+  setInterval(renderLiveLunarBar, 60000);
   renderCastView();
   renderManualButtons();
   renderManualView();
@@ -36,18 +38,22 @@ async function loadDatabase() {
     const triCount = Object.keys(DATA.trigrams || {}).length;
     document.getElementById("db-stats").innerHTML =
       `Đã nạp <strong>${triCount}/8</strong> quẻ đơn và <strong>${hexCount}/64</strong> quẻ kép chi tiết.<br>` +
-      `<span class="small">Các quẻ chưa nạp lời giải chi tiết vẫn được tính chuẩn Quẻ Chủ, Quẻ Biến, Quẻ Hỗ và Ngũ Hành.</span>`;
+      `<span class="small">Sẵn sàng tra cứu offline toàn bộ Kinh Dịch kèm Lịch Âm – Can Chi – Tiết khí – Tuần Không.</span>`;
   } catch (err) {
     document.getElementById("db-stats").textContent =
-      "Không đọc được file iching_data.json. Hãy mở ứng dụng qua máy chủ cục bộ (http://localhost:8000).";
+      "Không đọc được file iching_data.json. Hãy mở ứng dụng qua máy chủ cục bộ hoặc HTTPS.";
   }
 }
 
 function loadSettings() {
   try {
-    return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || { coinConvention: "heads_yang" };
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+    return {
+      coinConvention: saved.coinConvention || "heads_yang",
+      lunarTimezone: saved.lunarTimezone || "auto"
+    };
   } catch {
-    return { coinConvention: "heads_yang" };
+    return { coinConvention: "heads_yang", lunarTimezone: "auto" };
   }
 }
 
@@ -67,10 +73,34 @@ function saveJournal(list) {
   localStorage.setItem(JOURNAL_KEY, JSON.stringify(list));
 }
 
+function getCalendarInfo(dateInput = new Date()) {
+  if (!window.IChingLunar) return null;
+  return window.IChingLunar.getIChingCalendar(dateInput, settings.lunarTimezone);
+}
+
+function renderLiveLunarBar() {
+  const bar = document.getElementById("live-lunar-bar");
+  if (!bar) return;
+  const cal = getCalendarInfo(new Date());
+  if (!cal) {
+    bar.style.display = "none";
+    return;
+  }
+  bar.innerHTML =
+    `📅 <strong>${cal.lunarDateText}</strong> · Tiết <strong>${cal.solarTerm}</strong><br>` +
+    `Tháng ${cal.monthGanZhi} · Ngày <strong>${cal.dayGanZhi}</strong> · Giờ ${cal.hourGanZhi} · ` +
+    `Tuần Không: <strong>${cal.tuanKhong}</strong>`;
+}
+
 // ---------- ĐIỀU HƯỚNG & SỰ KIỆN ----------
 function switchView(viewId) {
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
+
+  const liveBar = document.getElementById("live-lunar-bar");
+  if (liveBar) {
+    liveBar.style.display = viewId === "view-cast" || viewId === "view-manual" ? "block" : "none";
+  }
 
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === viewId);
@@ -81,7 +111,6 @@ function switchView(viewId) {
 }
 
 function bindEvents() {
-  // Bottom nav
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => switchView(btn.dataset.tab));
   });
@@ -130,7 +159,7 @@ function bindEvents() {
   document.getElementById("btn-lookup-go").addEventListener("click", () => {
     const upper = document.getElementById("lookup-upper").value;
     const lower = document.getElementById("lookup-lower").value;
-    const code = lower + upper; // Bit 1..3 là Hạ quái, 4..6 là Thượng quái
+    const code = lower + upper;
     const staticLines = code.split("").map((b) => (b === "1" ? 7 : 8));
     openResult(staticLines, "Tra cứu trực tiếp", "Tra cứu");
   });
@@ -146,6 +175,15 @@ function bindEvents() {
     renderManualButtons();
   });
 
+  const tzSelect = document.getElementById("lunar-timezone");
+  if (tzSelect) {
+    tzSelect.addEventListener("change", (e) => {
+      settings.lunarTimezone = e.target.value;
+      saveSettings();
+      renderLiveLunarBar();
+    });
+  }
+
   document.getElementById("btn-export-journal").addEventListener("click", exportJournalBackup);
   document.getElementById("btn-import-journal").addEventListener("click", () => {
     document.getElementById("input-import-journal").click();
@@ -153,11 +191,11 @@ function bindEvents() {
   document.getElementById("input-import-journal").addEventListener("change", importJournalBackup);
 }
 
-// ---------- THUẬT TOÁN GIEO 3 ĐỒNG XU CHUẨN XÁC SUẤT (1/8, 3/8, 3/8, 1/8) ----------
+// ---------- THUẬT TOÁN GIEO 3 ĐỒNG XU CHUẨN XÁC SUẤT ----------
 function tossThreeCoins() {
   const buf = new Uint8Array(3);
   crypto.getRandomValues(buf);
-  const values = Array.from(buf, (b) => (b & 1 ? 3 : 2)); // 3 = Dương, 2 = Âm
+  const values = Array.from(buf, (b) => (b & 1 ? 3 : 2));
   const sum = values[0] + values[1] + values[2];
   return { values, sum };
 }
@@ -273,7 +311,7 @@ function renderManualView() {
   }
 }
 
-// ---------- VẼ QUẺ TỪ HÀO 6 (TRÊN) XUỐNG HÀO 1 (DƯỚI) ----------
+// ---------- VẼ QUẺ TỪ HÀO 6 XUỐNG HÀO 1 ----------
 function renderHexagramSVG(lines, showMoving = true) {
   let html = "";
   for (let i = 5; i >= 0; i--) {
@@ -306,7 +344,7 @@ function renderHexagramSVG(lines, showMoving = true) {
   return html;
 }
 
-// ---------- PHÂN TÍCH QUẺ CHỦ, QUẺ BIẾN, QUẺ HỖ & QUY TẮC CHU HY ----------
+// ---------- PHÂN TÍCH QUẺ & QUY TẮC CHU HY ----------
 function getHexInfo(code) {
   if (DATA && DATA.hexagrams && DATA.hexagrams[code]) {
     return { ...DATA.hexagrams[code], found: true };
@@ -397,7 +435,6 @@ function getChuHyRule(primaryCode, movingPos, staticPos) {
       focus: [{ target: "transformed", type: "line", pos: staticPos[0], isMain: true }]
     };
   }
-  // 6 hào động
   if (primaryCode === "111111") {
     return {
       ruleTitle: "6 hào Dương động — Thuần Càn",
@@ -419,7 +456,7 @@ function getChuHyRule(primaryCode, movingPos, staticPos) {
   };
 }
 
-function openResult(lines, question, method) {
+function openResult(lines, question, method, savedEntry = null) {
   const primaryCode = lines.map((v) => (v === 7 || v === 9 ? "1" : "0")).join("");
   const transformedLines = lines.map((v) => (v === 6 ? 7 : v === 9 ? 8 : v));
   const transformedCode = transformedLines.map((v) => (v === 7 ? "1" : "0")).join("");
@@ -437,9 +474,14 @@ function openResult(lines, question, method) {
   const nuclearHex = getHexInfo(nuclearCode);
   const chuHy = getChuHyRule(primaryCode, movingPos, staticPos);
 
+  const now = savedEntry?.isoTime ? new Date(savedEntry.isoTime) : new Date();
+  const lunarInfo = savedEntry?.lunarInfo || getCalendarInfo(now);
+
   currentResult = {
-    id: Date.now(),
-    timestamp: new Date().toLocaleString("vi-VN"),
+    id: savedEntry?.id || Date.now(),
+    isoTime: savedEntry?.isoTime || now.toISOString(),
+    timestamp: savedEntry?.timestamp || now.toLocaleString("vi-VN"),
+    lunarInfo,
     method,
     question: question || "(Không ghi câu hỏi)",
     lines: [...lines],
@@ -447,7 +489,7 @@ function openResult(lines, question, method) {
     transformedCode,
     primaryName: primaryHex.full_name,
     transformedName: movingPos.length > 0 ? transformedHex.full_name : null,
-    note: ""
+    note: savedEntry?.note || ""
   };
 
   const upperTri = DATA?.trigrams?.[primaryHex.upper_code];
@@ -455,11 +497,38 @@ function openResult(lines, question, method) {
   const elementRel =
     upperTri && lowerTri ? getElementRelation(upperTri.element, lowerTri.element) : "";
 
+  let lunarCardHtml = "";
+  if (lunarInfo) {
+    lunarCardHtml = `
+      <div class="card">
+        <div class="journal-head">
+          <strong>Thời điểm Dịch học (${escapeHtml(lunarInfo.tzLabel)})</strong>
+          <span>Tiết: <strong>${escapeHtml(lunarInfo.solarTerm)}</strong></span>
+        </div>
+        <p class="small" style="margin:6px 0 4px;">
+          Âm lịch: <strong>${escapeHtml(lunarInfo.lunarDateText)}</strong>
+          ${lunarInfo.isLateRat ? " <em>(Sau 23:00 — đã sang ngày Can Chi mới)</em>" : ""}
+        </p>
+        <div class="canchi-grid">
+          <div class="canchi-cell"><span>Năm (theo Tiết khí)</span><strong>${escapeHtml(lunarInfo.yearGanZhi)}</strong></div>
+          <div class="canchi-cell"><span>Tháng (Nguyệt Kiến)</span><strong>${escapeHtml(lunarInfo.monthGanZhi)} (${escapeHtml(lunarInfo.monthElement)})</strong></div>
+          <div class="canchi-cell"><span>Ngày (Nhật Thần)</span><strong>${escapeHtml(lunarInfo.dayGanZhi)} (${escapeHtml(lunarInfo.dayElement)})</strong></div>
+          <div class="canchi-cell"><span>Giờ lập quẻ</span><strong>${escapeHtml(lunarInfo.hourGanZhi)}</strong></div>
+        </div>
+        <div class="lunar-meta-row">
+          <span class="meta-pill void">Tuần Không: ${escapeHtml(lunarInfo.tuanKhong)}</span>
+          <span class="meta-pill">Tuần: ${escapeHtml(lunarInfo.xunName)}</span>
+          <span class="meta-pill">Nhật Phá (Xung): ${escapeHtml(lunarInfo.nhatPha)}</span>
+          <span class="meta-pill">Lục Thú H1: ${escapeHtml(lunarInfo.lucThuStart)}</span>
+        </div>
+      </div>`;
+  }
+
   let html = `
     <div class="card">
       <div class="journal-head">
         <span>${escapeHtml(method)}</span>
-        <span>${currentResult.timestamp}</span>
+        <span>${escapeHtml(currentResult.timestamp)}</span>
       </div>
       <div class="journal-title">${escapeHtml(currentResult.question)}</div>
       <div class="hex-compare" style="margin-top:12px;">
@@ -480,7 +549,8 @@ function openResult(lines, question, method) {
         ${elementRel ? ` → <em>${elementRel}</em>` : ""}<br>
         <strong>Quẻ Hỗ (diễn tiến ngầm):</strong> ${escapeHtml(nuclearHex.full_name)} (Mã ${nuclearCode})
       </p>
-    </div>`;
+    </div>
+    ${lunarCardHtml}`;
 
   // Trọng tâm đọc theo Chu Hy
   html += `<div class="card"><h2 class="section-title">Trọng tâm luận giải — ${chuHy.ruleTitle}</h2>
@@ -492,7 +562,7 @@ function openResult(lines, question, method) {
     const boxClass = item.isMain ? "focus-box" : "focus-box secondary-focus";
 
     if (!hex.found) {
-      html += `<div class="warn-box"><strong>[${tag}] ${escapeHtml(hex.full_name)}:</strong> Dữ liệu lời kinh chi tiết cho quẻ này chưa được nạp vào <code>kinh_dich.db</code> (hiện mới có 3 quẻ mẫu: Thuần Càn, Thuần Khôn, Thủy Lôi Truân).</div>`;
+      html += `<div class="warn-box"><strong>[${tag}] ${escapeHtml(hex.full_name)}:</strong> Chưa có lời kinh chi tiết cho quẻ này trong cơ sở dữ liệu.</div>`;
       return;
     }
 
@@ -518,7 +588,6 @@ function openResult(lines, question, method) {
   });
   html += `</div>`;
 
-  // Chi tiết tổng quan Quẻ Chủ
   if (primaryHex.found) {
     html += `
       <div class="card">
@@ -536,8 +605,13 @@ function openResult(lines, question, method) {
 
   document.getElementById("result-content").innerHTML = html;
   const btnSave = document.getElementById("btn-result-save");
-  btnSave.disabled = false;
-  btnSave.textContent = "Lưu vào Nhật ký";
+  if (savedEntry) {
+    btnSave.disabled = true;
+    btnSave.textContent = "Đã lưu trong Nhật ký";
+  } else {
+    btnSave.disabled = false;
+    btnSave.textContent = "Lưu vào Nhật ký";
+  }
   switchView("view-result");
 }
 
@@ -572,22 +646,26 @@ function renderJournal() {
   }
 
   container.innerHTML = list
-    .map(
-      (item, idx) => `
+    .map((item, idx) => {
+      const lunarBadge = item.lunarInfo
+        ? `${item.lunarInfo.lunarShort} · Ngày ${item.lunarInfo.dayGanZhi} · Không: ${item.lunarInfo.tuanKhong}`
+        : "";
+      return `
       <div class="journal-item">
         <div class="journal-head">
           <span>${escapeHtml(item.method)}</span>
           <span>${escapeHtml(item.timestamp)}</span>
         </div>
         <div class="journal-title">${escapeHtml(item.primaryName)}${item.transformedName ? " → " + escapeHtml(item.transformedName) : ""}</div>
+        ${lunarBadge ? `<div class="small" style="color:var(--accent); margin-bottom:4px;">${escapeHtml(lunarBadge)}</div>` : ""}
         <div class="muted small">${escapeHtml(item.question)}</div>
         <textarea class="textarea-input" data-note-idx="${idx}" placeholder="Ghi chú nghiệm lý sau khi sự việc xảy ra...">${escapeHtml(item.note || "")}</textarea>
         <div class="journal-actions">
           <button class="btn secondary" data-open-idx="${idx}">Xem lại quẻ</button>
           <button class="btn ghost" data-del-idx="${idx}">Xóa</button>
         </div>
-      </div>`
-    )
+      </div>`;
+    })
     .join("");
 
   container.querySelectorAll("[data-note-idx]").forEach((ta) => {
@@ -604,7 +682,7 @@ function renderJournal() {
   container.querySelectorAll("[data-open-idx]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = loadJournal()[Number(btn.dataset.openIdx)];
-      if (item) openResult(item.lines, item.question, item.method);
+      if (item) openResult(item.lines, item.question, item.method, item);
     });
   });
 
@@ -621,6 +699,8 @@ function renderJournal() {
 // ---------- CÀI ĐẶT & SAO LƯU ----------
 function updateSettingsUI() {
   document.getElementById("coin-convention").value = settings.coinConvention;
+  const tzSelect = document.getElementById("lunar-timezone");
+  if (tzSelect) tzSelect.value = settings.lunarTimezone;
 }
 
 function exportJournalBackup() {
@@ -648,10 +728,11 @@ function importJournalBackup(event) {
       if (Array.isArray(parsed.journal)) {
         saveJournal(parsed.journal);
         if (parsed.settings) {
-          settings = parsed.settings;
+          settings = { ...settings, ...parsed.settings };
           saveSettings();
           updateSettingsUI();
           renderManualButtons();
+          renderLiveLunarBar();
         }
         renderJournal();
         alert(`Đã khôi phục thành công ${parsed.journal.length} mục nhật ký.`);

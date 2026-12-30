@@ -21,6 +21,7 @@
   </header>
 
   <main class="app-main">
+    <div id="live-lunar-bar" class="lunar-strip">Đang tính Lịch Âm &amp; Can Chi...</div>
     <!-- TAB 1: GIEO QUẺ TRỰC TIẾP -->
     <section id="view-cast" class="view active">
       <div class="card">
@@ -112,6 +113,15 @@
       </div>
 
       <div class="card">
+        <h2 class="section-title">Múi giờ tính Lịch Âm &amp; Can Chi</h2>
+        <p class="muted small">Chọn giờ địa phương trên máy hoặc chuẩn Lịch Âm Việt Nam (UTC+7).</p>
+        <select id="lunar-timezone" class="select-input">
+          <option value="auto">Theo giờ địa phương của thiết bị</option>
+          <option value="utc7">Theo chuẩn Lịch Âm Việt Nam (UTC+7)</option>
+        </select>
+      </div>
+
+      <div class="card">
         <h2 class="section-title">Trạng thái Cơ sở dữ liệu</h2>
         <p id="db-stats" class="muted">Đang tải dữ liệu...</p>
       </div>
@@ -144,6 +154,7 @@
     <button class="nav-btn" data-tab="view-settings">⚙️<span>Cài đặt</span></button>
   </nav>
 
+<script src="./lunar.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
