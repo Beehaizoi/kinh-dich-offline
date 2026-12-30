@@ -296,3 +296,183 @@ body {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* Bảng An quẻ Lục Hào */
+.lh-table-wrap {
+  overflow-x: auto;
+  margin-top: 6px;
+}
+
+.lh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.lh-table th {
+  text-align: left;
+  padding: 6px 5px;
+  border-bottom: 1.5px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.lh-table td {
+  padding: 7px 5px;
+  border-bottom: 1px dashed #e5dccb;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+.lh-row-moving {
+  background: #fdf6f4;
+}
+
+.lh-beast {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.lh-chi {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.lh-line {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lh-line-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lh-pos {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.lh-bar-yang {
+  display: inline-block;
+  width: 28px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.lh-bar-yin {
+  display: inline-flex;
+  justify-content: space-between;
+  width: 28px;
+  height: 5px;
+}
+
+.lh-bar-yin i {
+  display: block;
+  width: 11px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.lh-bar-yang.moving,
+.lh-bar-yin.moving i {
+  background: var(--accent);
+}
+
+.lh-mark {
+  display: inline-block;
+  width: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.lh-role {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.lh-role.the {
+  background: var(--accent);
+  color: #fff;
+}
+
+.lh-role.ung {
+  background: #e9dec9;
+  color: var(--ink);
+}
+
+.lh-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.lh-tag.void {
+  background: #fdf2f0;
+  color: var(--accent);
+  border: 1px solid #e6c2bc;
+}
+
+.lh-tag.clash {
+  background: #fff4df;
+  color: #9a5b00;
+  border: 1px solid #ecd2a0;
+}
+
+.lh-tag.mclash {
+  background: #f1eef7;
+  color: #5a3d8a;
+  border: 1px solid #d7cce8;
+}
+
+.lh-phuc {
+  font-size: 0.7rem;
+  color: #7c6750;
+  margin-top: 2px;
+}
+
+.lh-trans {
+  font-size: 0.74rem;
+}
+
+.lh-move-note {
+  font-size: 0.67rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lh-guide {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: #faf6ee;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.lh-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lh-guide ul {
+  margin: 6px 0 2px;
+  padding-left: 16px;
+  line-height: 1.45;
+}

@@ -550,7 +550,8 @@ function openResult(lines, question, method, savedEntry = null) {
         <strong>Quẻ Hỗ (diễn tiến ngầm):</strong> ${escapeHtml(nuclearHex.full_name)} (Mã ${nuclearCode})
       </p>
     </div>
-    ${lunarCardHtml}`;
+    ${lunarCardHtml}
+    ${window.IChingLucHao ? window.IChingLucHao.renderCard(lines, primaryHex, transformedHex, lunarInfo) : ""}`;
 
   // Trọng tâm đọc theo Chu Hy
   html += `<div class="card"><h2 class="section-title">Trọng tâm luận giải — ${chuHy.ruleTitle}</h2>

@@ -1,10 +1,11 @@
-const CACHE_NAME = "kinh-dich-offline-v5";
+const CACHE_NAME = "kinh-dich-offline-v6";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./lunar.js",
+  "./luchao.js",
   "./iching_data.json",
   "./manifest.json",
   "./icon.svg",
